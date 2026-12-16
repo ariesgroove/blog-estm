@@ -20,11 +20,18 @@ Adresse de base de production : https://api-blog-estm.artist-dev.com
 
 Le chemin local /topics/[slug] utilise les données de démonstration. Pour les données distantes, résoudre le lien vers l’identifiant attendu par le service, y compris lors d’une ouverture directe.
 
-## Inscription à raccorder
+## Inscription des membres — contrat de la prochaine version
 
-Le contrat actuel prévoit la création administrative et la définition du mot de passe par invitation. Il ne fournit pas d’opération d’inscription publique. Le parcours R08 dépend donc d’une évolution du service central. Ne pas détourner les routes d’administration, embarquer de compte privilégié ou simuler la création dans une base locale.
+La version 0.4.0 actuellement publiée gère les comptes précréés et les invitations. Vérifier la présence des deux opérations dans le contrat de l’environnement cible avant d’activer l’inscription. Un serveur sans ces routes doit proposer la connexion aux comptes existants, sans simuler une création.
 
-À réception du contrat, vérifier avec un compte synthétique la création depuis le site, sa présence unique dans la liste centrale, le traitement d’une deuxième tentative et la reconnexion. Vérifier que deux membres distincts signent leurs propres contributions. En attendant, utiliser des comptes existants et ne pas afficher d’inscription fonctionnelle fictive.
+Les deux formulaires restent sur le site. Envoyer du JSON sans clé technique ni session privilégiée.
+
+1. Envoyer `{"email":"membre@example.com"}` à `POST /api/v1/auth/signup`. Une réponse 202 ne confirme pas qu’un compte a été créé. Indiquer que le code sera envoyé si l’adresse est disponible. Il est valable dix minutes.
+2. Recueillir le code reçu, le nom affiché et un mot de passe de 12 caractères minimum, différent du nom et de l’adresse. Envoyer les champs `email`, `code`, `display_name` et `password` à `POST /api/v1/auth/signup/confirm`. Ne pas envoyer de rôle. Seule la réponse 201 avec `{"role":"member"}` confirme la création.
+3. Ouvrir la connexion sur le site avec `POST /api/v1/auth/login`. La session du membre sert à signer ses contributions. Il n’a accès ni aux clés personnelles des développeurs ni à l’annuaire administratif.
+4. Traiter 400 comme un code invalide, expiré ou déjà consommé. Pour 502 ou 503, informer de l’indisponibilité de l’envoi ou de l’inscription.
+
+Pour la recette, vérifier avec un compte fictif la connexion, la déconnexion et le refus de réutilisation du code. L’administration centrale vérifie la présence unique du membre depuis son propre espace.
 
 ## Configuration et tests
 
