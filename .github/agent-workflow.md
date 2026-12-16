@@ -1,10 +1,10 @@
 # Workflow agentique partagé
 
-Statut : expérimental et non qualifié en session Copilot réelle.
-
 Ce document décrit le routage recommandé. Aucun mécanisme officiel ne garantit que Nafy
 intercepte chaque message. L’utilisateur devrait idéalement sélectionner Nafy ; sélection,
 inférence et délégation restent dépendantes du runtime et des outils disponibles.
+
+Pour un changement simple, une demande précise avec résultat attendu et périmètre confirmé tient lieu de spec validée. Pour une nouvelle fonctionnalité, utiliser le modèle de lot.
 
 ## 1. Classifier l’interaction
 
@@ -31,7 +31,7 @@ Elle n’élargit jamais le périmètre, les permissions ni la destination du li
 ## 3. Déléguer et vérifier
 
 1. Nafy délègue à Haby un lot borné avec fichiers ou surfaces, contraintes et critères.
-2. Haby rend un changement local, ses décisions, tests et limites ; il ne publie rien.
+2. Haby réalise le lot et indique les décisions, tests et limites.
 3. Nafy transmet à Bineta le résultat de Haby avec les critères initiaux.
 4. Bineta teste sans modifier silencieusement le produit et rend un verdict étayé.
 
@@ -46,8 +46,7 @@ Elle n’élargit jamais le périmètre, les permissions ni la destination du li
 
 ## 5. Sortie
 
-La synthèse finale sépare résultat, preuves, décisions, hypothèses, écarts et limites. Une
-présence de fichiers ou un build vert ne prouve pas la découverte effective des agents.
+Si le lot inclut une publication, Haby déploie la version vérifiée vers la cible choisie. Bineta rejoue les parcours critiques sur cette URL. Distinguer dans le bilan les contrôles locaux, la version publiée et les limites constatées.
 
 ## Porte d’entrée : PRD et spec validée
 

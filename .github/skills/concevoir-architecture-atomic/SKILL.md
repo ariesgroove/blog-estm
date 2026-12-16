@@ -5,18 +5,16 @@ description: Organiser une interface React avec Atomic Design comme modèle ment
 
 # Concevoir une architecture Atomic Design
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
-Un écran monolithique rend les responsabilités difficiles à enseigner et tester. L’excès
+Un écran monolithique rend les responsabilités difficiles à isoler et à tester. L’excès
 inverse — un dossier et un composant pour chaque balise — ajoute de la navigation sans valeur.
 
 ## Signaux de déclenchement
 
 - Une page mélange accès aux données, composition, répétitions et styles détaillés.
 - Le même motif sémantique apparaît dans plusieurs cartes ou pages.
-- Un cours doit rendre visibles les frontières sans imposer un framework de composants.
+- Une page mélange les responsabilités de présentation et de chargement des données.
 
 ## Quand ne pas l’utiliser
 

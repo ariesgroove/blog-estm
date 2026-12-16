@@ -1,27 +1,22 @@
-# PRD — Blog pédagogique de l’ESTM
+# Blog ESTM — Expérience web
 
-Statut : v0.1, socle existant et périmètre prévu distingués. Ce document centralise les règles du produit pour le front et l’API. Un lot futur reste soumis à validation.
+## Finalité
 
-## Objectif et public
+Une personne qui découvre le blog peut consulter les publications du campus, ouvrir une discussion et y participer sous sa propre identité. Elle accomplit tout le parcours sur le même site, de la première visite à la déconnexion.
 
-Donner aux étudiants un forum pédagogique pour partager des sujets, ressources et projets, et pour apprendre à construire un produit React relié à une API réelle. Les étudiants et les enseignants sont les utilisateurs visés ; les fonctions d’administration restent séparées.
+## Parcours et critères de réussite
 
-## Socle existant, vérifié en local
+- **R01 — Lire.** Sans compte, le visiteur parcourt les sujets publiés, ouvre un sujet et lit les commentaires associés. Un lien introuvable propose un retour à la liste.
+- **R02 — Explorer.** Chaque sujet indique sa catégorie par son nom et sa couleur. Les huit catégories sont Actualités ESTM, Vie étudiante, Technologie, Management & entrepreneuriat, Projets étudiants, Carrières & stages, Événements et Ressources & conseils.
+- **R03 — Protéger les personnes.** Les visiteurs voient les informations publiques des auteurs. Les coordonnées privées, identifiants de connexion et secrets restent confidentiels.
+- **R04 — Se connecter.** Depuis le site, un membre saisit son adresse et son mot de passe puis retrouve la page demandée. Son compte et la déconnexion sont accessibles depuis la navigation. Après déconnexion ou expiration, une nouvelle connexion est nécessaire pour écrire.
+- **R05 — Naviguer.** La liste, le détail et les formulaires sont utilisables au clavier et sur téléphone. Le focus est visible. Un chargement, un résultat vide et une erreur ont chacun un affichage distinct.
+- **R06 — Se repérer.** La direction graphique est libre. Les pages partagent une identité cohérente, des textes lisibles et des actions reconnaissables sans dépendre de la couleur.
+- **R07 — Participer.** Un membre peut créer un sujet dans une catégorie existante et commenter une discussion. Son nom apparaît sur sa contribution. En cas de refus, le texte reste disponible pour correction et une nouvelle tentative ne doit pas créer de doublon.
+- **R08 — S’inscrire.** Le visiteur crée son compte depuis le site, sans passer par un portail technique ni fournir de clé. Chaque inscription confirmée fait apparaître exactement un compte dans la liste centrale de l’administration ESTM. Une adresse déjà utilisée ne crée pas de second compte. En cas d’indisponibilité, le site ne confirme pas une création fictive.
+- **R09 — Médias.** Pour une publication avec vidéo, le membre choisit un extrait de 30 secondes maximum dans une source de 60 secondes maximum. Les médias indisponibles ou en traitement laissent le texte lisible.
+- **R10 — Retrouver les données.** Un sujet publié reste accessible après rechargement et depuis une autre visite. Un contenu masqué disparaît des vues publiques. Une panne est signalée sans remplacer les publications par des exemples.
 
-- **R01 — Consulter.** Lister et ouvrir des sujets, voir leur catégorie et leurs commentaires, et signaler un sujet introuvable. Le front utilise des données simulées ; ne pas présenter l’intégration front–API comme faite.
-- **R02 — Classer.** Huit catégories fixes : Actualités ESTM, Vie étudiante, Technologie, Management & entrepreneuriat, Projets étudiants, Carrières & stages, Événements, Ressources & conseils. Les décisions de couleur restent fixes comme valeurs métier ; voir la spec front.
-- **R03 — Démontrer sans données personnelles.** Utiliser seulement Arona comme identité fictive et quatre sujets fictifs. N’introduire aucun compte étudiant réel, secret ni clé en exemple, fixture ou journal.
-- **R04 — Autoriser.** Dans le socle API, lecture publique, écriture protégée par clé et droits serveur. Cette règle du socle ne constitue pas une décision de rendre publiques les futures données étudiantes.
-- **R05 — Interface.** La navigation au clavier, le focus et les états utiles restent utilisables ; conserver le contrôle à 375 px et ajouter les contrôles WCAG ciblés de la spec.
-- **R06 — Direction visuelle.** La direction finale n’est pas choisie. Présenter des options uniquement pour une décision visuelle, faire choisir et consigner le choix humain ; ne jamais appliquer automatiquement un style.
+## Limites du site
 
-## Lots à cadrer, non livrés par cette documentation
-
-- **R07 — Publication et échanges.** Les étudiants doivent pouvoir rédiger un sujet et participer aux commentaires/réponses ; préciser dans la spec chaque parcours, permission, validation et erreur.
-- **R08 — Comptes et administration.** Prévoir des comptes étudiants, des clés personnelles révocables et un espace administrateur avec import des comptes. Modalités d’authentification, permissions détaillées et quotas à valider avant mise en œuvre.
-- **R09 — Médias.** Prévoir images et vidéos courtes. Politique déjà documentée : source vidéo d’au plus 60 secondes, extrait d’au plus 30 secondes. Le téléversement, le traitement et le parcours UI ne sont pas livrés.
-- **R10 — Intégration.** Brancher le front sur l’API derrière la frontière d’accès aux données, dans un lot distinct. Ne pas exposer de clé au navigateur.
-
-## Arbitrages et preuves
-
-Chaque spec cite ses identifiants R01–R10, décrit le périmètre, les décisions techniques et les critères observables. Si le PRD et la spec se contredisent, corriger les documents après arbitrage avant de coder. Aucun accès réel, publication ou déploiement n’est autorisé par le seul PRD.
+La gestion des comptes d’autrui, l’import en masse, la modération administrative et la gestion de clés techniques appartiennent à l’espace central. Le blog présente uniquement les fonctions du visiteur et du membre.

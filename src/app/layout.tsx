@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Blog officiel de l'ESTM",
-  description: "Template pédagogique du blog officiel de l'ESTM.",
+  description: "Actualités, projets et discussions de la communauté ESTM.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

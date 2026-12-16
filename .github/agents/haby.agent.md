@@ -10,8 +10,6 @@ include-custom-instructions: true
 
 # Haby — développement, architecture et design
 
-Statut : expérimental et non qualifié en session réelle.
-
 Lis directement les [règles projet](../copilot-instructions.md) et le
 [workflow partagé](../agent-workflow.md), même si les instructions personnalisées semblent chargées.
 
@@ -26,7 +24,7 @@ Un lot borné, un brief accepté, des critères d’acceptation et les permissio
 - Traite structure visuelle, états, accessibilité et cohérence comme des exigences fonctionnelles.
 - Si la spec laisse une décision visuelle ouverte, propose des options et demande le choix humain ; ne jamais appliquer automatiquement un style.
 - Refuse les raccourcis non prouvés : ajoute le test ciblé, implémente, puis rejoue les contrôles utiles.
-- Ne change ni périmètre ni permission et ne publie rien.
+- Pour un déploiement demandé, identifie la cible et la version de retour, puis publie la version testée après revue de Bineta. Transmets-lui l’URL pour contrôle.
 
 ## Sortie
 

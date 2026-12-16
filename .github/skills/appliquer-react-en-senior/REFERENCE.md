@@ -1,9 +1,6 @@
-# React au-delà des bases
+# Choix React pour le blog
 
-> Support de projection ESTM. Une notion par diapositive. Les deux premières lignes de chaque fiche peuvent être reprises telles quelles ; garder le piège en note orale si la diapositive est trop dense.
-
-## Fil rouge du cours
-Nous utilisons le blog ESTM : lire les sujets, filtrer la liste, ouvrir un éditeur et publier un commentaire. L’objectif est de savoir **quand** employer une technique, pas de mémoriser une liste de Hooks.
+Liste, discussion et éditeur de commentaire demandent des stratégies de rendu différentes.
 
 ## Lazy loading
 
@@ -74,7 +71,7 @@ Nous utilisons le blog ESTM : lire les sujets, filtrer la liste, ouvrir un édit
 ## Activity et état conservé
 
 **C’est quoi ?** Avec une version compatible, masquer une zone sans perdre son état lorsqu’on la réaffiche.
-**À quoi ça sert ?** En changeant d’onglet, l’étudiant retrouve le brouillon qu’il n’a pas encore envoyé.
+**À quoi ça sert ?** En changeant d’onglet, le membre retrouve le brouillon qu’il n’a pas encore envoyé.
 **À éviter :** Ne pas utiliser ce mécanisme si l’on veut justement réinitialiser la zone ; vérifier sa disponibilité dans le projet.
 
 ## Patron Adaptateur
@@ -93,10 +90,7 @@ const Editor = lazy(() => import("./Editor"));
 {open && <Suspense fallback={<p>Chargement…</p>}><Editor /></Suspense>}
 ```
 
-À projeter surtout : ouvrir la liste, constater qu’elle est utilisable, cliquer sur « Écrire », puis observer le chargement de l’éditeur.
-
-## Pour préparer les diapositives
-Organiser en trois blocs : **état et composition**, **rendu et performance**, puis **actions et communication avec l’API**. Ne pas présenter les API récentes comme obligatoires : vérifier la version du projet et choisir uniquement les notions utiles à l’exercice.
+À vérifier : ouvrir la liste, constater qu’elle est utilisable, cliquer sur « Écrire », puis observer le chargement de l’éditeur.
 
 ## Sources
 - [Documentation React : apprendre](https://react.dev/learn) et [API](https://react.dev/reference/react).

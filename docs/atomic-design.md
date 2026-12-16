@@ -1,4 +1,4 @@
-# Atomic Design et tokens du template
+# Atomic Design et tokens du blog
 
 Ce projet utilise les cinq niveaux d’Atomic Design comme **modèle mental** pour parler de
 responsabilités et de composition. Ce n’est ni une pipeline linéaire, ni une obligation de

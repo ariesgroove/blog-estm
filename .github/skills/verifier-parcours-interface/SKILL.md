@@ -5,8 +5,6 @@ description: Vérifier un parcours front dans un navigateur avec clavier, états
 
 # Vérifier un parcours d’interface
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Un composant peut passer ses tests simulés tout en échouant dans la navigation réelle, le

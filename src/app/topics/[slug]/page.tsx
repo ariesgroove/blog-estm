@@ -33,7 +33,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
       </article>
       <section aria-labelledby="comments-heading" className={styles.comments}>
         <h2 id="comments-heading">Commentaires</h2>
-        <p>Aucun commentaire de démonstration. Cette partie sera reliée à l’API par les étudiants.</p>
+        <p>Aucun commentaire pour le moment.</p>
       </section>
     </main>
   );

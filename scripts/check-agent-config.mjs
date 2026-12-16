@@ -14,7 +14,7 @@ const skillNames = [
   "concevoir-strategie-test-front", "verifier-parcours-interface", "qualifier-livraison-front",
 ];
 const required = [
-  "docs/PRD.md", "docs/specs/SOCLE.md", "docs/specs/MODELE.md",
+  "docs/PRD.md", "docs/api-integration.md", "docs/specs/SOCLE.md", "docs/specs/MODELE.md",
   ".github/copilot-instructions.md", ".github/agent-workflow.md",
   ".github/agents/nafy.agent.md", ".github/agents/haby.agent.md", ".github/agents/bineta.agent.md",
   ...skillNames.map((name) => `.github/skills/${name}/SKILL.md`),
@@ -108,13 +108,12 @@ for (const name of skillNames) {
   if (!scalar(fields.get("description"))) errors.push(`Description de skill absente : ${file}`);
   if ([...fields.keys()].some((field) => !["name", "description"].includes(field))) errors.push(`Frontmatter non minimal : ${file}`);
   const normalized = body.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  if (!normalized.includes("statut : experimental") || !normalized.includes("non qualifie")) errors.push(`Statut expérimental absent : ${file}`);
   for (const section of requiredSections) if (!normalized.includes(section)) errors.push(`Section substantielle absente (${section}) : ${file}`);
   if (body.length < 1800 || !/https:\/\//.test(body)) errors.push(`Guide insuffisamment développé ou sans source : ${file}`);
 }
 
 const reactSkill = texts.get(".github/skills/appliquer-react-en-senior/SKILL.md") ?? "";
-if (reactSkill.includes("GUIDE-COURS.md")) errors.push("Le support de cours ne doit pas etre charge par le skill React.");
+if (!reactSkill.includes("REFERENCE.md")) errors.push("Référence React absente.");
 const instructionFiles = [...texts.keys()].filter((file) => file.startsWith(".github/instructions/") && file.endsWith(".instructions.md"));
 if (instructionFiles.length === 0) errors.push("Aucune instruction ciblée trouvée.");
 for (const file of instructionFiles) if (!scalar(frontmatter(file).fields.get("applyTo"))) errors.push(`applyTo absent : ${file}`);

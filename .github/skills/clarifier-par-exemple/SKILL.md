@@ -5,8 +5,6 @@ description: Réduire une ambiguïté en construisant un exemple nominal, un con
 
 # Clarifier par l’exemple
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une règle abstraite paraît consensuelle jusqu’à son application. Des exemples concrets

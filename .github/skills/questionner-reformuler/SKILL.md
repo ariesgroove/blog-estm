@@ -5,8 +5,6 @@ description: Écouter une demande, poser une question neutre à la fois et produ
 
 # Questionner et reformuler
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une question orientée obtient facilement la réponse attendue plutôt que le besoin réel.

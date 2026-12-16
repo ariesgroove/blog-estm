@@ -5,8 +5,6 @@ description: Décider, implémenter et vérifier une pratique React sur un lot N
 
 # Développer en React avec des choix vérifiables
 
-Statut : expérimental et non qualifié en session réelle.
-
 ## Problème
 Une API connue n’est pas forcément la bonne pour un parcours donné. Préserver la simplicité, la correction et le rendu avant d’optimiser.
 
@@ -70,3 +68,5 @@ Décision → alternative écartée → source officielle → test ou mesure →
 - [lazy](https://react.dev/reference/react/lazy) ; [Suspense](https://react.dev/reference/react/Suspense) ; [chargement différé Next.js](https://nextjs.org/docs/app/guides/lazy-loading) ; [Server et Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components).
 - [useTransition](https://react.dev/reference/react/useTransition) ; [useDeferredValue](https://react.dev/reference/react/useDeferredValue) ; [useMemo](https://react.dev/reference/react/useMemo) ; [React Compiler](https://react.dev/learn/react-compiler).
 - [useActionState](https://react.dev/reference/react/useActionState) ; [useOptimistic](https://react.dev/reference/react/useOptimistic) ; [Activity](https://react.dev/reference/react/Activity) ; [Rendu des listes](https://react.dev/learn/rendering-lists).
+
+Voir les [choix React pour le blog](REFERENCE.md).

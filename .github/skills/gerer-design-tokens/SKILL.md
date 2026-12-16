@@ -5,8 +5,6 @@ description: Centraliser les décisions visuelles réutilisables en tokens CSS s
 
 # Gérer les design tokens
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Des couleurs, espacements et durées dispersés deviennent vite contradictoires. Un token doit

@@ -50,12 +50,6 @@ criticite: moyenne
 - La creation persistante, l'authentification et l'upload media restent des contrats, pas des faux succes.
 - La campagne navigateur independante appartient a une validation distincte.
 
-## Preuves executees
+## Preuves à conserver
 
-- RED : `npm test` a execute les memes tests avant implementation ; 3 echecs cibles
-  (0/8 categories, 0/4 sujets, aucun article rendu).
-- GREEN : `npm test` — 3 fichiers et 6 tests reussis.
-- Integration navigateur : `npm run test:e2e` — 4 parcours reussis sur Chrome
-  mobile et desktop ; ici, test fonctionnel et E2E designent la meme couche.
-- Qualite : `npm run lint`, `npm run typecheck` et `npm run build` reussis.
-- Revue finale independante : a realiser par une personne ou une session distincte.
+Pour chaque version, relever les résultats de Vitest et Playwright, les largeurs vérifiées et les limites observées. En cas de publication, noter le domaine et tester un accès direct à un sujet après rechargement.

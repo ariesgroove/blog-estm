@@ -2,7 +2,7 @@
 
 Statut : référence du socle existant, ne vaut pas validation d’un nouveau lot. Exigences : [PRD](../PRD.md).
 
-Couvre R01–R06 ; la connexion réelle à l’API relève de R10, à cadrer séparément.
+La base locale couvre la consultation R01–R03 avec des données fictives et les conventions R05–R06. Les comptes R04 et R08, les contributions R07, les médias R09 et les données distantes R10 restent à raccorder.
 
 ## Architecture
 
@@ -15,7 +15,7 @@ Couvre R01–R06 ; la connexion réelle à l’API relève de R10, à cadrer sé
 
 ## Sécurité, interface et tests
 
-- Ne jamais écrire de donnée étudiante réelle, secret, jeton, mot de passe ou clé d’API.
+- Ne jamais écrire de donnée personnelle réelle, secret, jeton, mot de passe ou clé d’API.
 - Garder les clés côté serveur ; toute variable `NEXT_PUBLIC_` est publique. Ne rien journaliser de sensible.
 - Préserver HTML sémantique, clavier, focus visible, contrastes lisibles, états utiles et fonctionnement à 375 px.
 - Tester au niveau le plus proche : Vitest et Testing Library pour unité/intégration, Playwright pour le navigateur.
