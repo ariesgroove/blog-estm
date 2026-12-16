@@ -1,0 +1,23 @@
+.card {
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.card h3 {
+  margin: var(--space-2) 0;
+  font-size: var(--font-size-title);
+}
+
+.card h3 a {
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: var(--space-1);
+}
+
+.meta {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

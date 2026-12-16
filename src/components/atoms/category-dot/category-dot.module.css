@@ -1,0 +1,7 @@
+.dot {
+  width: var(--size-category-dot);
+  height: var(--size-category-dot);
+  border-radius: var(--radius-round);
+  background: var(--category-color);
+  flex: 0 0 auto;
+}

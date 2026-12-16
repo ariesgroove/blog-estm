@@ -1,0 +1,10 @@
+.navigation h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-base);
+}
+
+.navigation ul {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+}

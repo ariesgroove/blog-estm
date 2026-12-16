@@ -1,0 +1,35 @@
+.contentTarget:focus-visible {
+  outline: var(--focus-ring-width) solid currentColor;
+  outline-offset: var(--space-2);
+}
+
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.headingRow p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.empty {
+  border: var(--border-width-default) dashed var(--color-border-strong);
+  padding: var(--space-5);
+}
+
+@media (max-width: 36rem) {
+  .headingRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
