@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
+import { AccountNavigation } from "@/components/organisms/account-navigation/account-navigation";
+import { currentMember } from "@/features/accounts/auth-session";
 import "./globals.css";
+
+// Session-aware navigation must wait for the request cookie before rendering.
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Blog officiel de l'ESTM",
@@ -9,10 +15,16 @@ export const metadata: Metadata = {
 
 type RootLayoutProps = { children: ReactNode };
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default async function RootLayout({ children }: RootLayoutProps) {
+  const member = await currentMember();
+  if (member.status === "expired") redirect("/api/auth/clear-session");
+
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        <AccountNavigation member={member} />
+        {children}
+      </body>
     </html>
   );
 }

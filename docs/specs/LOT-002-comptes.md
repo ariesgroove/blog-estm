@@ -1,277 +1,120 @@
 # LOT-002 — Comptes et navigation authentifiée
 
-Statut : architecture haut niveau validée le 2026-12-23 ; spécification d’implémentation
-incomplète et non validée faute de contrat backend accessible. L’utilisateur a confirmé
-que l’authentification utilise le backend existant du projet et qu’aucun service ou
-fournisseur externe n’est autorisé. Cette validation ne constitue pas une autorisation
-de développement.
+Statut : implémentation autorisée par la demande directe de l’utilisateur du
+2026-12-23. Contrat OpenAPI de production observé ; code local livré, en attente de
+vérification indépendante par Bineta. L’implémentation ne réalise aucune mutation sur
+l’API de production.
 
-## 1. Exigences produit
+## 1. Exigences produit et périmètre
 
-- Référence : [PRD v0.1](../PRD.md).
-- **R08 — Comptes et administration** : le PRD prévoit des comptes étudiants, des clés
-  personnelles révocables et un espace administrateur avec import des comptes. Il précise
-  que les modalités d’authentification, les permissions détaillées et les quotas restent
-  à valider avant la mise en œuvre. La décision de périmètre ci-dessous limite LOT-002 aux
-  parcours de compte destinés aux utilisateurs ; R08 reste inchangé et les autres capacités
-  nécessitent un lot futur distinct.
-- **R05 — Interface** : préserver navigation au clavier, focus visible et états utiles ;
-  les contrôles d’interface existants incluent une largeur de 375 px.
-- Exigences communiquées par l’utilisateur : les visiteurs voient les entrées Accueil,
-  Connexion et Inscription ; les personnes connectées voient Accueil, Profil et
-  Déconnexion. Le lot doit permettre les parcours réels de connexion, inscription,
-  consultation du profil et déconnexion, avec une navigation fonctionnelle.
-- Les pages provisoires « Bientôt disponible » créées ou prévues par l’extension de
-  LOT-001 sont remplacées dans LOT-002 par les pages et parcours fonctionnels de comptes.
-- Résultat attendu : une personne peut suivre les parcours autorisés de compte, voir les
-  commandes de navigation correspondant à son état de connexion et terminer sa session.
-  Les règles métier, les contrats et les décisions techniques nécessaires restent à
-  approuver avant implémentation.
+- Référence : [PRD](../PRD.md), notamment R04, R05 et R08.
+- Parcours inclus : navigation visiteur/membre, connexion, inscription en deux étapes,
+  profil du membre connecté, déconnexion.
+- Routes retenues (décision réversible) : `/connexion`, `/inscription`, `/profil`.
+- Les comptes gérés depuis le site restent des comptes membre. Ne jamais envoyer de rôle.
+- Hors périmètre : clés personnelles/API, droits centraux, annuaire ou administration,
+  import de comptes, contribution/publication et déploiement.
+- Largeur de contrôle : 375 px CSS. Les pages conservent navigation clavier, lien
+  d’évitement, focus visible et messages d’état accessibles.
+- Pas de compte de test réel ni de donnée personnelle réelle. Tests avec réponses et
+  valeurs synthétiques ; aucun POST live, publication, déploiement, push ou commit.
 
-## 2. Périmètre
+## 2. Contrat observé
 
-### Inclus, sous réserve de validation de cette spec
+Source donnée par l’utilisateur : réponse sans authentification de
+`https://api-blog-estm.artist-dev.com/openapi.json`, OpenAPI 3.1.0, version 0.5.1,
+révision `41b2ce9bd631444ccc8a9cc19fe1d1113265e9ad`. Le contrat local précédemment
+documenté comme v0.4.0 est obsolète pour les opérations de comptes. Voir aussi
+[l’intégration API](../api-integration.md), mise à jour sans recopier l’OpenAPI complet.
+Le serveur lit uniquement `process.env.ESTM_BLOG_API_URL`; aucune URL n’est codée dans
+l’application et aucune variable `NEXT_PUBLIC_*` ni clé technique n’est utilisée.
 
-- Afficher la navigation visiteur Accueil, Connexion, Inscription.
-- Afficher, lorsque la session est authentifiée, Accueil, Profil, Déconnexion.
-- Fournir une navigation réelle entre accueil, connexion, inscription et profil, et une
-  action de déconnexion.
-- Décrire et implémenter après approbation les parcours de connexion, inscription,
-  consultation du profil et déconnexion, avec états de chargement, succès, erreur et
-  accès non autorisé adaptés aux décisions approuvées.
-- Remplacer les pages provisoires de LOT-001 par les pages réelles des parcours de
-  connexion et d’inscription. Les chemins provisoires `/connexion` et `/inscription`
-  mentionnés dans LOT-001 ne sont pas des décisions de routage pour LOT-002.
-- Préserver les exigences R05 : accès clavier, focus visible, retours d’état utiles et
-  contrôle responsive à 375 px.
-- Utiliser uniquement des comptes et informations de test fictifs/synthétiques. Ne pas
-  ajouter de données personnelles réelles, de secret, de jeton ou de clé aux sources,
-  fixtures, exemples ou journaux.
+| Opération | Requête et réponse contractuelles | Traitement |
+|---|---|---|
+| Connexion | `POST /api/v1/auth/login`, `{email,password}` ; 200 `TokenRead` (`token_type: Bearer`, `access_token`, `expires_in`) ; 401 identifiants invalides ; 422 validation | Jeton conservé dans un cookie serveur HttpOnly, Secure en HTTPS, SameSite=Lax, Path `/`, expiration par `expires_in`. Erreur 401 générique et visible. |
+| Profil | `GET /api/v1/auth/me`, Bearer du membre ; 200 `{id,email,display_name,role}` ; 401 | Appel serveur non caché (`no-store`). Jamais de profil sans réponse valide ; après 401, le rendu redirige vers une Route Handler qui purge le cookie puis retourne à l’accueil. La Route Handler ne passe pas par le layout, évitant une boucle. |
+| Déconnexion | `POST /api/v1/auth/logout`, Bearer du membre ; 204 ; 401 | Sur 204 ou 401, purge du cookie HttpOnly et retour à l’accueil. Les autres erreurs restent visibles et conservent la session pour reprise. |
+| Demande d’inscription | `POST /api/v1/auth/signup`, `{email}` ; 202 accepté ; 422/429/502/503 | Affiche une étape code avec formulation conditionnelle. 202 ne signifie pas qu’un compte a été créé. |
+| Confirmation | `POST /api/v1/auth/signup/confirm`, `{email,code,display_name,password}` ; 201 `{role:"member"}` ; 400 code invalide ; 422/429/503 | Seul 201 avec rôle strictement égal à `member` confirme la création. Aucun rôle n’est envoyé. Code valable dix minutes selon le contrat local. |
 
-### Exclus ou non définis à ce stade
+Règles locales d’inscription : mot de passe de 12 caractères minimum, différent du nom
+affiché et de l’adresse e-mail ; confirmation du mot de passe identique. Les contrôles
+client améliorent le formulaire, mais les actions serveur réappliquent les règles.
+Les détails d’erreur API ne sont pas rendus au visiteur.
 
-- **Décision de périmètre utilisateur du 2026-12-23** : LOT-002 est limité aux parcours
-  destinés aux utilisateurs pour la connexion, l’inscription, le profil et la déconnexion.
-  Les clés personnelles révocables, l’espace administrateur et l’import des comptes sont
-  explicitement exclus de LOT-002 et nécessitent un lot futur distinct. Cette décision ne
-  modifie pas le PRD R08.
-- **Frontière validée par l’utilisateur le 2026-12-23** : l’authentification relève du
-  backend existant du projet ; aucun service ou fournisseur externe n’est autorisé. Cette
-  décision n’identifie ni ne spécifie le contrat de ce backend.
-- LOT-002 conserve les quatre parcours utilisateur : connexion, inscription, consultation
-  du profil et déconnexion. Les clés personnelles/API, l’espace administrateur et l’import
-  des comptes restent explicitement exclus.
-- Aucun rôle, permission détaillée, quota ou règle d’accès au profil n’est décidé.
-- Aucun chemin de route LOT-002 n’est décidé.
-- Aucun déploiement, publication, connexion à un service ou fournisseur externe, ni
-  changement de service externe n’est autorisé par cette spec.
+## 3. Décisions d’architecture et de sécurité
 
-## 3. Décisions techniques
+- Les appels API et les mutations sont dans `src/features/accounts` et les Server Actions
+  Next.js. Les composants client ne reçoivent ni jeton ni base API.
+- La solution directe est retenue : fonctions d’accès API isolées, actions serveur,
+  composants de formulaire ciblés et pages App Router. Pas de stratégie interchangeable
+  ni d’abstraction générale non justifiée.
+- Le cookie de session ne passe jamais dans le JSX, une réponse d’action, les logs,
+  `localStorage` ou une variable publique. Les réponses privées utilisent `cache: "no-store"`.
+- Mutations exposées uniquement par Server Actions Next.js ; validation d’origine native
+  des Server Actions et cookie SameSite=Lax. Aucune route POST applicative distincte n’est
+  créée.
+- Une session absente ne déclenche aucun appel `/me`. Une réponse `/me` 401 devient l’état
+  `expired` sans modifier le cookie pendant le rendu ; le layout redirige vers une Route
+  Handler dédiée qui efface le cookie et retourne à l’accueil, hors du layout. Une panne
+  reste un état distinct et n’est pas transformée en visiteur ni en faux profil.
+- Les données du profil se limitent aux champs documentés par `/me`. La clé technique
+  `ESTM_BLOG_API_KEY` n’est pas l’identité du membre et n’est jamais utilisée.
+- Navigation globale : lien d’évitement vers la région principale, Accueil et commandes
+  correspondant à l’état vérifié. En cas d’indisponibilité de `/me`, afficher un état
+  explicite sans données privées.
+- Aucun style global supplémentaire ni dépendance ajoutée ; nouveaux styles fondés sur
+  les tokens existants, à l’exception d’un token de hauteur de navigation partagé.
 
-- **Architecture haut niveau validée par l’utilisateur le 2026-12-23** : les mutations et
-  appels d’authentification passent par des fonctions serveur Next.js ; les appels au
-  backend existant sont effectués exclusivement côté serveur, en utilisant la base d’API
-  déjà configurée. Aucun service ou fournisseur d’authentification externe n’est autorisé.
-- **Identifiant de session** : ne pas le rendre accessible au JavaScript ni l’exposer dans
-  le code client ; le stocker et le gérer uniquement dans un cookie HttpOnly contrôlé
-  côté serveur. La valeur,
-  l’expiration et les autres attributs du cookie doivent être définis d’après le contrat
-  réel du backend. Ne pas supposer ni inventer les attributs, la sémantique de session ou
-  de CSRF, ni d’autres détails de sécurité.
-- **Contrat vérifié et indisponibilité** : `docs/api-integration.md`, l’emplacement de
-  contrat mentionné, a été vérifié ; il décrit une future intégration des sujets et médias
-  et ne documente aucun endpoint d’authentification. `.env.example` ne fournit qu’une
-  base d’API d’exemple, pas une URL confirmée du backend en service. Aucun fichier
-  OpenAPI/Swagger n’a été trouvé dans le dépôt. Les GET vers l’OpenAPI local sur
-  `127.0.0.1:8000/openapi.json` et `localhost:8000/openapi.json` ont échoué à se connecter
-  (HTTP 000) ; le backend local était donc indisponible lors de cette vérification.
-- **Connexion, profil et déconnexion bloqués** : sans contrat backend accessible, ces
-  parcours ne peuvent pas être intégrés. Ne pas inventer leurs endpoints, schémas de
-  requête/réponse, erreurs, règles de session ou chemins de routes.
-- **Inscription conditionnelle** : ne l’implémenter que si un OpenAPI accessible prouve
-  les routes d’inscription et de confirmation d’inscription (`signup` et
-  `signup/confirm`), et selon le contrat qu’il documente. En l’absence de cette preuve,
-  ne pas simuler l’inscription. L’OpenAPI étant actuellement indisponible, ce parcours
-  reste non implémenté et non vérifiable.
-- Les règles métier, permissions, quotas, routes front, mécanismes de validation, champs
-  des formulaires, récupération d’accès et données affichées dans le profil restent à
-  définir après réception du contrat et validation des décisions produit correspondantes.
-- Les chemins `/connexion` et `/inscription` de LOT-001 sont des hypothèses provisoires
-  pour ses pages d’attente uniquement. Ils ne figent aucune route dans LOT-002.
-- Le comportement de navigation doit dépendre de l’état de session établi selon le
-  contrat réel et les décisions approuvées ; ne pas simuler une authentification réelle
-  par un simple changement visuel d’état.
-- Aucun secret ne doit être exposé au navigateur, dans une variable publique, une fixture
-  ou un journal. Les détails d’accès nécessaires aux tests devront suivre les règles
-  approuvées de gestion des secrets, sans être documentés ici sous forme de valeurs.
+## 4. États observables
 
-## 4. Critères d’acceptation
+| État | Déclencheur | Vue / action | Focus et reprise |
+|---|---|---|---|
+| Visiteur | Pas de cookie ou `/me` 401 | Accueil, Connexion, Inscription ; profil redirige vers connexion | Navigation clavier ; le formulaire reste disponible |
+| Membre | `/me` répond 200 avec schéma valide | Accueil, Profil, Déconnexion ; profil affiche les champs autorisés | Lien d’évitement et focus natif |
+| Service indisponible | Erreur réseau, configuration manquante ou réponse invalide | Message visible ; pas de données privées ni de faux succès | Réessayer plus tard/recharger |
+| Connexion refusée | 401 | Message d’erreur générique | Saisie conservée et nouvelle tentative possible |
+| Demande d’inscription acceptée | 202 | Étape code, sans confirmer la création | Formulaire de confirmation |
+| Code refusé | 400 | Erreur de code visible | Conserver le contexte et permettre une nouvelle saisie |
+| Confirmation rejetée | 422/429/503 ou rôle/réponse incorrects | Erreur explicite adaptée, sans détails internes | Corriger/réessayer selon l’état |
+| Déconnexion réussie ou session expirée | 204/401 | Cookie effacé et retour à l’accueil visiteur | Reconnexion disponible |
+| Déconnexion indisponible | Erreur autre que 401 | Message visible, aucun effacement silencieux | Réessayer ; session conservée |
 
-Les critères ci-dessous sont attendus pour une future implémentation. Leur statut est
-« non vérifié » tant qu’aucune preuve n’a été recueillie après approbation du lot.
+Transitions interdites : prendre 202 pour un compte créé ; accepter une confirmation
+sans 201 et `role: member` ; afficher des données protégées sans `/me` valide ; déclarer
+un succès en cas de panne.
 
-### CA-01 — Navigation visiteur
+## 5. Critères d’acceptation et preuves locales
 
-**Condition** : aucune session authentifiée n’est active.  
-**Action** : ouvrir l’application et parcourir sa navigation.  
-**Résultat** : les entrées Accueil, Connexion et Inscription sont visibles, nommées,
-fonctionnelles et atteignables au clavier ; les commandes réservées aux personnes
-connectées ne sont pas présentées comme actives.  
-**Preuve attendue** : tests de rendu et de navigation, test clavier/focus et test navigateur
-pour l’état visiteur.
+Statuts d’implémentation locaux ci-dessous : à distinguer du verdict de Bineta.
 
-### CA-02 — Connexion
+| Critère | Résultat et preuve attendue |
+|---|---|
+| CA-01 Navigation visiteur | Navigation Accueil/Connexion/Inscription, sans commandes membre. Vitest et Playwright sans authentification réelle. |
+| CA-02 Connexion | Validation du contrat Bearer, cookies HttpOnly/Secure/SameSite et expiration ; succès, 401 visible ; aucun jeton côté client. Vitest avec fetch mocké. |
+| CA-03 Inscription | 202 affiché comme demande en cours, pas comme création ; confirmation strictement 201/`member` ; règles mot de passe, 400 code et erreurs API visibles. Vitest et formulaire Testing Library mocké. |
+| CA-04 Profil | Sans session, aucun appel `/me` et redirection ; 401 purge ; panne distincte ; profil seulement après `/me` valide. Vitest et test navigateur sans compte réel. |
+| CA-05 Déconnexion | 204 et 401 purgent le cookie ; autres erreurs visibles. Vitest avec API simulée. |
+| CA-06 Routes | Pages fonctionnelles `/connexion`, `/inscription`, `/profil`; visiteur non autorisé renvoyé vers connexion. Playwright. |
+| CA-07 R05 / 375 px | Lien d’évitement, parcours clavier et vérification de largeur 375 px. Playwright. |
 
-**Condition** : un compte synthétique de test valide existe selon les règles et le contrat
-backend approuvés.  
-**Action** : un visiteur suit le parcours de connexion avec des données de test valides,
-puis avec des données invalides.  
-**Résultat** : les données valides aboutissent à une session authentifiée et à la
-navigation correspondante ; les données invalides n’authentifient pas l’utilisateur et
-produisent un état d’erreur récupérable selon le contrat, sans révéler de secret.  
-**Preuve attendue** : tests de succès et d’échec fondés sur les endpoints, schémas,
-réponses et erreurs du contrat backend réel, dans un environnement de test contrôlé ;
-vérifier le passage par fonction serveur, la session gérée dans le cookie HttpOnly selon
-le contrat, la navigation et les messages visibles. Aucun secret dans les preuves.
+Les appels du front vers l’API sont couverts par des mocks synthétiques. Aucun test ne
+soumet de login, signup, confirmation ou logout à la production. Aucune recette avec
+compte central ou vrai code n’a été faite.
 
-### CA-03 — Inscription
+## 6. Historique de cadrage corrigé
 
-**Condition** : le parcours et ses règles sont approuvés, et un OpenAPI accessible prouve
-explicitement les routes d’inscription et de confirmation (`signup` et `signup/confirm`).  
-**Action** : un visiteur soumet des données synthétiques respectant ces règles, puis une
-soumission rejetée.  
-**Résultat** : la première soumission crée le compte selon les règles approuvées et
-présente le résultat ou la prochaine étape attendue ; aucune connexion automatique n’est
-présumée. La soumission rejetée explique l’erreur selon le contrat, conserve ou restitue
-le contexte permis et ne crée pas de compte non autorisé. Sans preuve OpenAPI des deux
-routes, le parcours ne doit pas être simulé ni implémenté.  
-**Preuve attendue** : OpenAPI accessible attestant les deux routes, puis tests de
-soumission acceptée et rejetée fondés sur leurs contrats et vérifiant le résultat
-observable ainsi que les états du formulaire. À défaut, le critère reste bloqué et non
-vérifié.
-
-### CA-04 — Profil
-
-**Condition** : une session authentifiée selon le contrat backend et les règles approuvées
-est active.  
-**Action** : ouvrir Profil.  
-**Résultat** : la page présente les seules informations autorisées pour la personne
-connectée ; sans session valide, aucune donnée de profil protégée n’est accessible et un
-état de navigation approprié est présenté.  
-**Preuve attendue** : tests avec données synthétiques fondés sur l’endpoint et le schéma
-de profil du contrat backend réel, pour une session autorisée et en son absence ;
-vérification de l’appel côté serveur, du cookie HttpOnly selon le contrat, de la
-navigation et des états dans le navigateur.
-
-### CA-05 — Déconnexion
-
-**Condition** : une session authentifiée selon le contrat backend est active.  
-**Action** : activer Déconnexion.  
-**Résultat** : la session est terminée selon le mécanisme approuvé, la navigation visiteur
-Accueil/Connexion/Inscription est restaurée, et les pages protégées ne restent pas
-accessibles comme si la session était encore active.  
-**Preuve attendue** : test fondé sur l’endpoint, les réponses et la sémantique de fin de
-session documentés par le contrat backend réel ; vérifier l’appel côté serveur, la mise à
-jour du cookie selon le contrat, l’état de navigation/session et l’accès ultérieur au
-profil.
-
-### CA-06 — Remplacement des pages provisoires
-
-**Condition** : les pages provisoires de LOT-001 sont présentes et le lot de comptes est
-approuvé.  
-**Action** : suivre les entrées Connexion et Inscription.  
-**Résultat** : elles ouvrent les pages fonctionnelles approuvées du parcours correspondant,
-et les pages provisoires « Bientôt disponible » ne sont plus les destinations visibles
-de ces entrées.  
-**Preuve attendue** : test de navigation et test navigateur sur les deux parcours ; les
-chemins vérifiés doivent correspondre aux routes approuvées, non aux hypothèses de
-LOT-001.
-
-### CA-07 — Clavier et largeur mobile
-
-**Condition** : la navigation est utilisée sans souris et à un viewport de 375 px CSS.  
-**Action** : parcourir les états visiteur et authentifié ainsi que les pages des parcours
-de comptes.  
-**Résultat** : les commandes et champs approuvés sont atteignables dans un ordre cohérent,
-le focus reste visible, les états sont perceptibles et aucun débordement horizontal ne
-bloque le parcours.  
-**Preuve attendue** : tests navigateur clavier/focus pour les états visités et contrôle
-à 375 px, avec résultats enregistrés.
-
-## 5. Limites et inconnues
-
-- **Décision de périmètre utilisateur du 2026-12-23** : LOT-002 couvre uniquement les
-  parcours utilisateur de connexion, inscription, profil et déconnexion. Les clés
-  personnelles/API révocables, l’espace administrateur et l’import des comptes de R08
-  sont exclus et nécessitent un lot futur distinct ; le PRD R08 reste inchangé.
-- **Blocage d’implémentation** : fournir le contrat OpenAPI/authentification accessible
-  du backend existant (endpoints, schémas, réponses/erreurs et gestion de session) afin
-  de compléter puis faire valider la spécification. `docs/api-integration.md` a été
-  vérifié mais ne décrit que l’intégration future des sujets et médias, pas
-  l’authentification. La base présente dans `.env.example` est un exemple, pas une URL
-  confirmée du serveur. Aucun fichier OpenAPI/Swagger n’a été trouvé ; les GET vers les
-  deux adresses OpenAPI locales ont échoué (HTTP 000), le backend local étant indisponible.
-  Ne pas inventer les détails manquants.
-- La frontière « backend existant, aucun service ou fournisseur externe » et l’architecture
-  haut niveau (fonctions serveur Next.js, appels backend côté serveur, cookie HttpOnly
-  géré côté serveur) ont été validées le 2026-12-23 ; la spécification d’implémentation
-  reste incomplète. Les rôles, permissions, quotas, règles d’inscription, données de
-  profil, routes et attributs de cookie restent à confirmer à partir du contrat et des
-  décisions produit.
-- Les pages d’attente de LOT-001 et leurs chemins provisoires seront remplacés par des
-  destinations fonctionnelles selon les décisions approuvées pour LOT-002.
-- Aucun code ni aucune délégation ne doit commencer avant disponibilité du contrat
-  backend, puis complétion et validation de la spécification d’implémentation. La
-  validation de l’architecture haut niveau ne suffit pas.
-- Les parcours de test doivent employer des données fictives/synthétiques et ne prouvent
-  pas à eux seuls l’autorisation d’utiliser des comptes ou services réels.
-- Aucun service externe ou fournisseur externe n’est autorisé ; pas de déploiement,
-  publication, push, modification de service ni ajout de secrets autorisé par le présent
-  document.
-- Retour arrière : retirer les pages et comportements du lot de comptes sans modifier le
-  périmètre historique validé de consultation de LOT-001.
-
-## 6. Validation
-
-- **Valideur** : utilisateur.
-- **Validation enregistrée le 2026-12-23** : utiliser le backend existant sans service ni
-  fournisseur externe ; les mutations et appels d’authentification passent par des
-  fonctions serveur Next.js, les appels backend sont côté serveur, et l’identifiant de
-  session est géré uniquement dans un cookie HttpOnly contrôlé côté serveur. Ses attributs,
-  sa valeur et son expiration dépendent du contrat réel du backend.
-- **Statut du lot** : l’architecture haut niveau est validée ; la spécification
-  d’implémentation demeure incomplète et non validée, faute de contrat backend accessible.
-  Aucun code ni aucune délégation n’est autorisé avant sa disponibilité et la validation
-  de la spec complétée.
-  La décision de périmètre utilisateur du 2026-12-23 est également consignée à la
-  section 2.
-- **Périmètre autorisé actuellement** : rédaction de cette spec uniquement. Le présent
-  document n’autorise ni implémentation, ni délégation, ni action externe.
-- La validation de la frontière ne valide pas les détails d’implémentation ni les critères
-  du lot ; complétion de la spec et validation des décisions produit et techniques requises
-  restent nécessaires avant tout démarrage du développement.
+Les mentions historiques précédentes « OpenAPI inaccessible », « blocage » et « aucun
+code/délégation avant approbation » décrivaient l’état antérieur de la spécification :
+contrat local v0.4.0 et échecs OpenAPI sur les adresses de développement local. Elles ne
+s’appliquent plus à cette demande. L’utilisateur a explicitement fourni les opérations
+et la preuve OpenAPI v0.5.1 et autorisé directement le lot. Cette autorisation n’étend
+pas son périmètre et n’autorise pas les mutations live, une publication ou un déploiement.
 
 ## 7. Vérification indépendante
 
-Aucune vérification d’implémentation n’a été réalisée : tous les critères ci-dessous
-restent non vérifiés. Vérifications documentaires : `docs/api-integration.md` a été
-consulté et ne contient pas de contrat d’authentification ; `.env.example` ne fournit
-qu’une base d’API d’exemple, non confirmée comme serveur disponible ; aucun OpenAPI/Swagger
-n’a été trouvé dans le dépôt ; les GET sur
-`http://127.0.0.1:8000/openapi.json` et `http://localhost:8000/openapi.json` ont échoué
-à se connecter (HTTP 000). Le backend local était indisponible. Ces constats ne prouvent
-pas l’absence de contrat dans une source backend non accessible. Les preuves de la
-section 4 restent des attentes, pas des résultats observés.
-
-| Critère | Statut | Preuve et limite |
-|---|---|---|
-| CA-01 | Non vérifié | Aucun parcours visiteur ni test de navigation n’a été exécuté pour LOT-002. |
-| CA-02 | Non vérifié | Aucun parcours n’a été implémenté ou testé ; contrat et endpoints d’authentification indisponibles. L’OpenAPI local n’a pas répondu (HTTP 000). |
-| CA-03 | Non vérifié (bloqué) | Aucun OpenAPI accessible ne prouve les deux routes d’inscription et de confirmation ; parcours non implémenté, non simulé et non vérifiable. |
-| CA-04 | Non vérifié | Aucun profil ni contrôle d’accès n’a été implémenté ou testé ; endpoint et contrat de profil indisponibles. |
-| CA-05 | Non vérifié | Aucun parcours de déconnexion n’a été implémenté ou testé ; endpoint et sémantique de session indisponibles. |
-| CA-06 | Non vérifié | Le remplacement des pages provisoires n’a pas été vérifié dans un navigateur. |
-| CA-07 | Non vérifié | Aucun contrôle clavier, focus ou viewport à 375 px n’a été exécuté pour LOT-002. |
-
-La rédaction de ce document ne valide ni le périmètre ni les critères, et ne constitue
-pas une preuve de fonctionnement ou de sécurité d’un parcours de compte.
+L’implémentation locale doit être relue et ses critères rejoués par Bineta. Elle devra
+notamment examiner les frontières Server/Client, l’origine CSRF et le cookie, les
+réponses d’erreur, les transitions signup 202/201, l’absence d’appel live pendant la
+recette et le parcours clavier à 375 px. La vérification locale verte ne vaut pas verdict
+indépendant ni recette avec un compte réel.

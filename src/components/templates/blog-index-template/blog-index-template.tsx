@@ -12,7 +12,6 @@ export function BlogIndexTemplate({ categories, topics }: BlogIndexTemplateProps
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a href="#contenu" className={styles.skipLink}>Aller au contenu</a>
         <p className={styles.school}>École supérieure de technologie et de management</p>
         <h1>Blog officiel de l’ESTM</h1>
         <p>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>

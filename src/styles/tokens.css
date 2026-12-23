@@ -45,6 +45,7 @@
 
   /* Contraintes partagées */
   --size-category-dot: 0.75rem;
+  --size-navigation-row: 4rem;
   --layout-content-max: 68rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;

@@ -6,9 +6,13 @@
 - **Service central ESTM** — conserve les comptes et les droits. Un compte créé depuis le site doit figurer une seule fois dans l’administration centrale. Cette liste reste réservée à l’administration.
 - **Configuration du déploiement** — chaque application possède sa propre configuration serveur. Une clé technique identifie son titulaire. Elle ne représente jamais le membre connecté et ne permet pas de créer des comptes.
 
-## Contrat disponible en v0.4.0
+## Contrat observé en production — OpenAPI v0.5.1
 
-Adresse de base de production : https://api-blog-estm.artist-dev.com
+La copie locale de cette page décrivait précédemment v0.4.0 et est obsolète pour les
+comptes. Le `openapi.json` de l’environnement de production a été consulté sans
+authentification : OpenAPI 3.1.0, version 0.5.1, révision
+`41b2ce9bd631444ccc8a9cc19fe1d1113265e9ad`. La base d’API configurée côté serveur reste
+`ESTM_BLOG_API_URL`.
 
 | Fonction | Requête | Identité |
 | --- | --- | --- |
@@ -20,9 +24,11 @@ Adresse de base de production : https://api-blog-estm.artist-dev.com
 
 Le chemin local /topics/[slug] utilise les données de démonstration. Pour les données distantes, résoudre le lien vers l’identifiant attendu par le service, y compris lors d’une ouverture directe.
 
-## Inscription des membres — contrat de la prochaine version
+## Inscription des membres — présente en v0.5.1
 
-La version 0.4.0 actuellement publiée gère les comptes précréés et les invitations. Vérifier la présence des deux opérations dans le contrat de l’environnement cible avant d’activer l’inscription. Un serveur sans ces routes doit proposer la connexion aux comptes existants, sans simuler une création.
+L’OpenAPI v0.5.1 observé décrit les deux routes d’inscription et de confirmation. Une
+réponse 202 ne prouve pas qu’un compte a été créé ; seule la réponse 201 de confirmation
+avec `role: "member"` confirme la création.
 
 Les deux formulaires restent sur le site. Envoyer du JSON sans clé technique ni session privilégiée.
 

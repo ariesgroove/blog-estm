@@ -23,7 +23,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
   if (!topic) notFound();
 
   return (
-    <main className={styles.page}>
+    <main id="contenu" tabIndex={-1} className={styles.page}>
       <Link href="/">← Retour aux sujets</Link>
       <article>
         <CategoryLabel color={topic.category.color} name={topic.category.name} />
