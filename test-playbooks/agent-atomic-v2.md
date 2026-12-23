@@ -3,14 +3,14 @@
 
 ## Préconditions
 
-- Dépôt front uniquement, sans remote.
+- Dépôt front uniquement, avec données fictives.
 - Dépendances installées et données de démonstration fictives.
 
 ## Scénarios
 
 ### CFG-01 — Contrats agentiques
 **Action** : exécuter `npm run check:agent-config`.
-**Attendu** : trois agents, dix skills, liens valides, noms et secrets contrôlés.
+**Attendu** : trois agents, onze skills, liens valides, noms et secrets contrôlés.
 **Observé** : _(à remplir)_
 **Verdict** : ⬜
 

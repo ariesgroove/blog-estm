@@ -5,8 +5,6 @@ description: Implémenter un lot Next.js ou React déjà cadré avec frontières
 
 # Implémenter un petit lot Next.js
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une modification locale peut casser une route, déplacer une donnée sensible vers le client ou
@@ -22,7 +20,7 @@ faire passer un test sans couvrir le parcours. Le lot doit rester borné et dém
 
 - Avant résolution d’une ambiguïté métier, permission ou périmètre.
 - Pour une simple explication sans modification.
-- Pour publier, déployer ou modifier l’API sous couvert d’un lot front.
+- Pour modifier les droits du service central depuis une interface publique.
 
 ## Méthode pas à pas
 
@@ -95,3 +93,7 @@ Exemple : adapter le format d’une réponse API derrière l’accès aux donné
 - [Next.js, App Router](https://nextjs.org/docs/app) — structure, navigation et frontières Server/Client Components.
 - [React, Reacting to Input with State](https://react.dev/learn/reacting-to-input-with-state) — état minimal et interface déclarative.
 - [Testing Library, Guiding Principles](https://testing-library.com/docs/guiding-principles/) — tests proches de l’usage réel.
+
+## Mise en ligne
+
+Suivre le [guide de déploiement](../../../README.md#mise-en-ligne). Vérifier la configuration propre au site, le domaine et le retour arrière. Communiquer la version et l’URL à Bineta.

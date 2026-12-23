@@ -5,8 +5,6 @@ description: Transformer une demande de travail front-end en lot borné et véri
 
 # Cadrer une demande
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une demande compréhensible peut encore cacher des frontières floues : résultat attendu,
@@ -45,7 +43,7 @@ Demande : « Réorganise la liste des sujets avec Atomic Design. »
 - Exclus : API, authentification, identité visuelle et publication.
 - Critères : la page affiche quatre articles ; le lien d’évitement garde le focus ; lint,
   typage, tests, build et E2E passent.
-- Hypothèse : la hiérarchie Atomic Design est pédagogique, pas une obligation de créer un wrapper par niveau.
+- Hypothèse : la hiérarchie Atomic Design clarifie les responsabilités sans imposer un composant par niveau.
 
 Sortie : lot déléguable sans question supplémentaire.
 

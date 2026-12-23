@@ -1,16 +1,14 @@
 ---
 name: qualifier-livraison-front
-description: Produire un verdict de livraison locale à partir des critères et preuves, sans publier ni autocorriger. Utiliser après implémentation et exécution des vérifications front.
+description: Vérifier les critères de livraison avant et après mise en ligne. Utiliser après implémentation et exécution des vérifications front.
 ---
 
 # Qualifier une livraison front
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 « Les tests passent » ne dit pas quels critères sont prouvés, quel environnement a été utilisé
-ni ce qui reste inconnu. La qualification doit distinguer prêt localement, à corriger et non vérifié.
+ni ce qui reste inconnu. Distinguer les contrôles locaux des vérifications sur le site publié.
 
 ## Signaux de déclenchement
 
@@ -21,7 +19,7 @@ ni ce qui reste inconnu. La qualification doit distinguer prêt localement, à c
 ## Quand ne pas l’utiliser
 
 - Avant d’avoir les critères initiaux et la liste des changements.
-- Pour autoriser automatiquement commit, push, publication ou déploiement.
+- Pour choisir un hébergeur à la place du responsable du projet.
 - Pour masquer un test non exécuté derrière un build réussi.
 
 ## Méthode pas à pas
@@ -32,25 +30,22 @@ ni ce qui reste inconnu. La qualification doit distinguer prêt localement, à c
 4. Relier chaque critère à une commande, observation ou limite.
 5. Classer : **réussi**, **à corriger**, **non vérifié** ou **hors périmètre**.
 6. Pour un défaut reproductible, écrire impact, étapes minimales et résultat attendu sans corriger.
-7. Produire le verdict local et rappeler les actions externes non autorisées.
+7. Si une mise en ligne est prévue, vérifier le build et le retour arrière. Après publication, rejouer les parcours critiques et identifier la version vérifiée.
 
 ## Exemple réaliste complet
 
-Qualification du refactor Atomic Design :
+Exemple de vérification après mise en ligne du blog sur une URL de préproduction.
 
-- Réussi : trois agents et dix skills validés par checker.
-- Réussi : arborescence et tokens validés ; aucune valeur arbitraire ciblée.
-- Réussi : 6 tests unitaires/intégration et 6 E2E mobile/desktop.
-- Non vérifié : découverte automatique de Nafy dans une vraie session Copilot.
-- Hors périmètre : API, commit, remote et déploiement.
-- Verdict : **prêt pour revue locale, non qualifié pour publication**.
+- Ouvrir un sujet depuis la liste puis recharger son URL directement.
+- Si le lien direct renvoie 404 alors que la navigation interne fonctionne, relever le chemin et la version, puis corriger le routage avant de promouvoir cette version.
+- Rejouer les deux accès sur mobile et bureau. Confirmer la publication seulement après observation du résultat sur le domaine prévu.
 
 ## Contre-exemple et correction
 
 **Mauvais** : « Build vert, livraison terminée. »
 
 **Correction** : préciser critères couverts, commandes, parcours réel, gaps et niveau exact du
-verdict. Un build prouve compilation et génération, pas clavier ni activation d’agent.
+verdict. Un build prouve compilation et génération, mais ne vérifie ni le clavier ni la disponibilité du site.
 
 ## Erreurs fréquentes
 
@@ -75,7 +70,7 @@ verdict. Un build prouve compilation et génération, pas clavier ni activation 
 ## Format de résultat observable
 
 Table `Critère | Statut | Preuve | Écart | Risque`, puis `Verdict`, `Limites`,
-`Actions externes non réalisées` et `Prochain geste`.
+`Environnement et version contrôlés` et `Prochain geste`.
 
 ## Auto-vérification
 

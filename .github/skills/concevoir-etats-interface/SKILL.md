@@ -5,8 +5,6 @@ description: Énumérer et concevoir les états visibles d’un composant ou par
 
 # Concevoir les états d’interface
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une interface dessinée seulement dans son état réussi masque souvent vide, attente, erreur,

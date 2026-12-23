@@ -5,8 +5,6 @@ description: Construire une stratégie de test front proportionnée aux risques 
 
 # Concevoir une stratégie de test front
 
-Statut : expérimental, non qualifié en session réelle.
-
 ## Problème
 
 Une liste de commandes génériques ne prouve rien si aucun test n’est relié à un risque ou
