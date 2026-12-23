@@ -28,7 +28,10 @@ async function walk(directory = root) {
     if (entry.isDirectory() && skipped.has(entry.name)) continue;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) found.push(...await walk(absolute));
-    else if (entry.isFile()) found.push(absolute);
+    else if (entry.isFile()) {
+      if (entry.name === ".env" || (entry.name.startsWith(".env.") && entry.name !== ".env.example")) continue;
+      found.push(absolute);
+    }
   }
   return found;
 }
