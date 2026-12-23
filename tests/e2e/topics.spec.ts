@@ -46,6 +46,26 @@ test("les vues de consultation tiennent dans un viewport de 375 px", async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
+test("filtre les sujets par catégorie au clavier sur mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+
+  const categoryNavigation = page.getByRole("navigation", { name: /catégories/i });
+  const technologyLink = categoryNavigation.getByRole("link", { name: "Technologie" });
+  await expect(technologyLink).toHaveAttribute("href", /\?categorie=.+/);
+  await technologyLink.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/\?categorie=/);
+  await expect(categoryNavigation.getByRole("link", { name: "Technologie" }))
+    .toHaveAttribute("aria-current", "page");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+  await categoryNavigation.getByRole("link", { name: "Toutes les catégories" }).click();
+  await expect(page).toHaveURL("/");
+  expect(await page.getByRole("article").count()).toBeGreaterThanOrEqual(4);
+});
+
 test("parcourt les sujets au clavier depuis le lien d'évitement", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

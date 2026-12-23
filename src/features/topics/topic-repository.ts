@@ -1,4 +1,4 @@
-import { demoComments, demoTopics } from "@/data/demo-content";
+import { categories as demoCategories, demoComments, demoTopics } from "@/data/demo-content";
 import type { Category, Comment, Topic } from "@/domain/blog";
 import {
   getApiComments,
@@ -23,6 +23,11 @@ export type TopicListResult = {
   remoteUnavailable: boolean;
 };
 
+export type CategoryListResult = {
+  categories: Category[];
+  remoteUnavailable: boolean;
+};
+
 export type TopicDetailResult =
   | {
       status: "found";
@@ -42,6 +47,27 @@ export async function listTopicsWithDemo(): Promise<TopicListResult> {
     if (!(error instanceof TopicApiError)) throw error;
     return { topics: demoTopics, remoteUnavailable: true };
   }
+}
+
+export async function listCategoriesWithDemo(topics: Topic[]): Promise<CategoryListResult> {
+  try {
+    const categories = await listApiCategories();
+    if (categories.length === 0) throw new TopicApiError("unavailable");
+    return { categories, remoteUnavailable: false };
+  } catch (error) {
+    if (!(error instanceof TopicApiError)) throw error;
+
+    const categoriesBySlug = new Map(demoCategories.map((category) => [category.slug, category]));
+    for (const topic of topics) categoriesBySlug.set(topic.category.slug, topic.category);
+    return { categories: [...categoriesBySlug.values()], remoteUnavailable: true };
+  }
+}
+
+export function filterTopicsByCategory(topics: Topic[], category?: Category): Topic[] {
+  if (!category) return topics;
+  return topics.filter((topic) =>
+    topic.category.id === category.id || topic.category.slug === category.slug
+  );
 }
 
 export async function findTopicWithComments(slug: string): Promise<TopicDetailResult> {

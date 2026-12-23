@@ -1,0 +1,15 @@
+.footer {
+  margin-top: auto;
+  border-top: var(--border-width-strong) solid var(--color-brand-accent);
+  background: var(--color-brand-primary);
+  color: var(--color-on-primary);
+}
+
+.footer p {
+  width: min(calc(100% - var(--space-5)), var(--layout-content-max));
+  min-height: var(--size-navigation-row);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  font-weight: var(--font-weight-strong);
+}

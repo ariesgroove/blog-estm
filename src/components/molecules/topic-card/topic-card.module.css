@@ -1,9 +1,15 @@
 .card {
   border: var(--border-width-default) solid var(--color-border);
+  border-inline-start: var(--border-width-strong) solid var(--color-brand-accent);
   border-radius: var(--radius-surface);
   padding: var(--space-5);
   background: var(--color-surface);
   box-shadow: var(--shadow-surface);
+  transition: box-shadow var(--motion-fast) var(--motion-ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
 .card h3 {
@@ -12,6 +18,7 @@
 }
 
 .card h3 a {
+  color: var(--color-brand-primary);
   text-decoration-thickness: var(--border-width-strong);
   text-underline-offset: var(--space-1);
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { AccountNavigation } from "@/components/organisms/account-navigation/account-navigation";
 import { currentMember } from "@/features/accounts/auth-session";
+import styles from "./layout.module.css";
 import "./globals.css";
 
 // Session-aware navigation must wait for the request cookie before rendering.
@@ -24,6 +25,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       <body>
         <AccountNavigation member={member} />
         {children}
+        <footer className={styles.footer}>
+          <p>ESTM Dakar</p>
+        </footer>
       </body>
     </html>
   );

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    qualities: [75, 90],
+  },
   experimental: {
     agentUpgrade: false,
   },

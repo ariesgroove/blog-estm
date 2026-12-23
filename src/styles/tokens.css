@@ -1,11 +1,24 @@
 :root {
-  /* Couleurs sémantiques neutres. Les couleurs de catégories restent des données métier. */
-  --color-canvas: #f7f7f5;
+  /* Palette de marque ; les couleurs de catégories restent des données métier. */
+  --color-canvas: #f8fafc;
   --color-surface: #ffffff;
-  --color-text: #191919;
-  --color-text-muted: #5c5c5c;
-  --color-border: #d9d9d4;
-  --color-border-strong: #9b9b95;
+  --color-text: #132e45;
+  --color-text-muted: #52697d;
+  --color-border: #d6e0e9;
+  --color-border-strong: #73869a;
+  --color-brand-primary: #153b5b;
+  --color-brand-primary-hover: #0e2d47;
+  --color-brand-accent: #f4a340;
+  --color-brand-accent-hover: #e88924;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #17324a;
+  --color-link: #123d62;
+  --color-banner-overlay: rgb(21 59 91 / 58%);
+
+  /* Superposition de l'image de fond, du voile et du texte de la bannière. */
+  --layer-banner-image: 0;
+  --layer-banner-overlay: 1;
+  --layer-banner-content: 2;
 
   /* Typographie */
   --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -34,9 +47,11 @@
   --border-width-strong: 0.125rem;
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.1875rem;
-  --radius-surface: 0.5rem;
+  --radius-surface: 0.75rem;
+  --radius-control: 0.5rem;
   --radius-round: 50%;
-  --shadow-surface: 0 0.125rem 0.5rem rgb(25 25 25 / 8%);
+  --shadow-surface: 0 0.25rem 1rem rgb(21 59 91 / 8%);
+  --shadow-card-hover: 0 0.5rem 1.25rem rgb(21 59 91 / 14%);
 
   /* Mouvement */
   --motion-fast: 120ms;
@@ -45,7 +60,8 @@
 
   /* Contraintes partagées */
   --size-category-dot: 0.75rem;
-  --size-navigation-row: 4rem;
+  --size-navigation-row: 4.5rem;
+  --size-control-height: 2.75rem;
   --layout-content-max: 68rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;

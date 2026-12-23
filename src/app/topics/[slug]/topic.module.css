@@ -13,6 +13,7 @@
 .comments {
   padding: var(--space-5);
   border: var(--border-width-default) solid var(--color-border);
+  border-top: var(--border-width-strong) solid var(--color-brand-accent);
   border-radius: var(--radius-surface);
   background: var(--color-surface);
   box-shadow: var(--shadow-surface);
@@ -20,6 +21,7 @@
 
 .page h1 {
   margin: var(--space-2) 0;
+  color: var(--color-brand-primary);
   line-height: var(--line-height-heading);
 }
 

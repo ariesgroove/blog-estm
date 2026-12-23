@@ -6,9 +6,15 @@ type TopicListProps = {
   topics: Topic[];
   id?: string;
   tabIndex?: number;
+  emptyMessage?: string;
 };
 
-export function TopicList({ topics, id, tabIndex }: TopicListProps) {
+export function TopicList({
+  topics,
+  id,
+  tabIndex,
+  emptyMessage = "Aucun sujet n’est disponible pour le moment.",
+}: TopicListProps) {
   return (
     <section
       aria-labelledby="topics-heading"
@@ -21,7 +27,7 @@ export function TopicList({ topics, id, tabIndex }: TopicListProps) {
         <p>{topics.length} sujet{topics.length === 1 ? "" : "s"} disponible{topics.length === 1 ? "" : "s"}</p>
       </div>
       {topics.length === 0 ? (
-        <p className={styles.empty}>Aucun sujet n’est disponible pour le moment.</p>
+        <p className={styles.empty}>{emptyMessage}</p>
       ) : (
         <div className={styles.list}>
           {topics.map((topic) => <TopicCard key={topic.id} topic={topic} />)}

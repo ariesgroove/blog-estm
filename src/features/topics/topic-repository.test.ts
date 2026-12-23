@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { demoTopics } from "@/data/demo-content";
-import { findTopicWithComments, listTopicsWithDemo } from "./topic-repository";
+import {
+  filterTopicsByCategory,
+  findTopicWithComments,
+  listCategoriesWithDemo,
+  listTopicsWithDemo,
+} from "./topic-repository";
 
 const apiBase = "https://api.example.test";
 const remoteTopic = {
@@ -50,6 +55,58 @@ describe("topic repository with demo data", () => {
       topics: demoTopics,
       remoteUnavailable: true,
     });
+  });
+
+  it("uses API category IDs and preserves demo categories when the category service is unavailable", async () => {
+    vi.stubEnv("ESTM_BLOG_API_URL", apiBase);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
+      response(200, [{
+        id: 3,
+        code: "technologie",
+        name: "Technologie",
+        color_hex: "#0F766E",
+        sort_order: 3,
+      }]),
+    ));
+
+    await expect(listCategoriesWithDemo(demoTopics)).resolves.toEqual({
+      categories: [{
+        id: "3",
+        slug: "technologie",
+        name: "Technologie",
+        color: "#0F766E",
+      }],
+      remoteUnavailable: false,
+    });
+
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(503)));
+    await expect(listCategoriesWithDemo(demoTopics)).resolves.toMatchObject({
+      remoteUnavailable: true,
+      categories: expect.arrayContaining([
+        expect.objectContaining({ id: "cat-tech", slug: "technologie" }),
+      ]),
+    });
+  });
+
+  it("filters API topics by ID and demo topics by their matching category code", () => {
+    const apiTopic = {
+      ...demoTopics[0],
+      id: "42",
+      category: { ...demoTopics[2].category, id: "3" },
+    };
+
+    expect(filterTopicsByCategory([...demoTopics, apiTopic], {
+      id: "3",
+      slug: "technologie",
+      name: "Technologie",
+      color: "#0F766E",
+    })).toEqual([demoTopics[2], apiTopic]);
+    expect(filterTopicsByCategory(demoTopics, {
+      id: "99",
+      slug: "sans-sujet",
+      name: "Sans sujet",
+      color: "#000000",
+    })).toEqual([]);
   });
 
   it("loads an API topic and its comments by numeric route id", async () => {

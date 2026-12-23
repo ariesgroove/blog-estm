@@ -1,0 +1,12 @@
+.page {
+  width: min(calc(100% - var(--space-6)), var(--layout-content-max));
+  margin-inline: auto;
+  padding-block: var(--space-6);
+}
+
+.status {
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: var(--border-width-strong) solid var(--color-brand-accent);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}

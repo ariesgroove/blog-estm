@@ -16,6 +16,10 @@
   font-size: var(--font-size-sm);
 }
 
+.headingRow h2 {
+  color: var(--color-brand-primary);
+}
+
 .list {
   display: grid;
   gap: var(--space-4);

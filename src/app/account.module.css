@@ -6,6 +6,7 @@
 
 .page h1 {
   margin-bottom: var(--space-3);
+  color: var(--color-brand-primary);
   line-height: var(--line-height-heading);
 }
 
@@ -19,32 +20,46 @@
   gap: var(--space-3);
   padding: var(--space-5);
   border: var(--border-width-default) solid var(--color-border);
+  border-top: var(--border-width-strong) solid var(--color-brand-accent);
   border-radius: var(--radius-surface);
   background: var(--color-surface);
   box-shadow: var(--shadow-surface);
 }
 
-.form input {
+.form input,
+.form select,
+.form textarea {
   width: 100%;
   min-width: 0;
   padding: var(--space-3);
   border: var(--border-width-default) solid var(--color-border-strong);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-control);
   color: var(--color-text);
   background: var(--color-surface);
   font: inherit;
 }
 
+.form textarea {
+  resize: vertical;
+}
+
 .form button {
   justify-self: start;
   max-width: 100%;
+  min-height: var(--size-control-height);
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width-default) solid var(--color-text);
-  border-radius: var(--radius-surface);
-  color: var(--color-surface);
-  background: var(--color-text);
+  border: var(--border-width-default) solid var(--color-brand-accent-hover);
+  border-radius: var(--radius-control);
+  color: var(--color-on-accent);
+  background: var(--color-brand-accent);
   font: inherit;
+  font-weight: var(--font-weight-strong);
   cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease-standard);
+}
+
+.form button:hover:not(:disabled) {
+  background: var(--color-brand-accent-hover);
 }
 
 .form button:disabled {
@@ -59,6 +74,7 @@
 .success {
   padding: var(--space-4);
   border: var(--border-width-default) solid var(--color-border);
+  border-inline-start: var(--border-width-strong) solid var(--color-brand-accent);
   border-radius: var(--radius-surface);
   background: var(--color-surface);
 }
@@ -68,6 +84,7 @@
   gap: var(--space-3);
   padding: var(--space-5);
   border: var(--border-width-default) solid var(--color-border);
+  border-top: var(--border-width-strong) solid var(--color-brand-accent);
   border-radius: var(--radius-surface);
   background: var(--color-surface);
 }

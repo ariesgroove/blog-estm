@@ -17,4 +17,10 @@ describe("TopicList", () => {
     expect(screen.getByText(/aucun sujet/i)).toBeInTheDocument();
     expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
+
+  it("affiche un état vide contextualisé pour la catégorie filtrée", () => {
+    render(<TopicList topics={[]} emptyMessage="Aucun sujet dans cette catégorie." />);
+
+    expect(screen.getByText("Aucun sujet dans cette catégorie.")).toBeInTheDocument();
+  });
 });
