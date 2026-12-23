@@ -18,7 +18,7 @@ export function TopicList({ topics, id, tabIndex }: TopicListProps) {
     >
       <div className={styles.headingRow}>
         <h2 id="topics-heading">Sujets récents</h2>
-        <p>{topics.length} sujets de démonstration</p>
+        <p>{topics.length} sujet{topics.length === 1 ? "" : "s"} disponible{topics.length === 1 ? "" : "s"}</p>
       </div>
       {topics.length === 0 ? (
         <p className={styles.empty}>Aucun sujet n’est disponible pour le moment.</p>

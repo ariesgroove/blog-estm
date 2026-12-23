@@ -6,9 +6,14 @@ import styles from "./blog-index-template.module.css";
 type BlogIndexTemplateProps = {
   categories: Category[];
   topics: Topic[];
+  remoteUnavailable?: boolean;
 };
 
-export function BlogIndexTemplate({ categories, topics }: BlogIndexTemplateProps) {
+export function BlogIndexTemplate({
+  categories,
+  topics,
+  remoteUnavailable = false,
+}: BlogIndexTemplateProps) {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -17,6 +22,11 @@ export function BlogIndexTemplate({ categories, topics }: BlogIndexTemplateProps
         <p>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>
       </header>
       <main className={styles.main}>
+        {remoteUnavailable && (
+          <p role="status">
+            Les sujets du service central sont momentanément indisponibles. Les sujets de démonstration restent affichés.
+          </p>
+        )}
         <CategoryNavigation categories={categories} />
         <TopicList id="contenu" tabIndex={-1} topics={topics} />
       </main>

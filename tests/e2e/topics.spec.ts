@@ -15,7 +15,7 @@ test("le lien d'evitement place le focus sur le contenu", async ({ page }) => {
 test("parcourt la liste puis le detail d'un sujet", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /blog officiel/i })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(4);
+  expect(await page.getByRole("article").count()).toBeGreaterThanOrEqual(4);
   await page.getByRole("link", { name: /forum estm/i }).click();
   await page.waitForURL(/\/topics\/forum-estm-mode-emploi$/, { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: /forum estm/i })).toBeVisible();
@@ -33,7 +33,7 @@ test("les vues de consultation tiennent dans un viewport de 375 px", async ({ pa
   await page.setViewportSize({ width: 375, height: 812 });
 
   await page.goto("/");
-  await expect(page.getByRole("article")).toHaveCount(4);
+  expect(await page.getByRole("article").count()).toBeGreaterThanOrEqual(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 
   await page.getByRole("link", { name: /forum estm/i }).click();

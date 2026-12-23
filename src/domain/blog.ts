@@ -19,7 +19,7 @@ export type Topic = {
   author: PublicUser;
   category: Category;
   publishedAt: string;
-  commentCount: number;
+  commentCount?: number;
 };
 
 export type Comment = {

@@ -17,6 +17,7 @@ export function AccountNavigation({ member }: AccountNavigationProps) {
           <li><Link href="/">Accueil</Link></li>
           {member.status === "member" ? (
             <>
+              <li><Link href="/topics/nouveau">Nouveau sujet</Link></li>
               <li><Link href="/profil">Profil</Link></li>
               <li><LogoutControl /></li>
             </>

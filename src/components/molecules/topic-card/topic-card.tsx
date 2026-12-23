@@ -13,7 +13,10 @@ export function TopicCard({ topic }: TopicCardProps) {
       <CategoryLabel color={topic.category.color} name={topic.category.name} />
       <h3><Link href={`/topics/${topic.slug}`}>{topic.title}</Link></h3>
       <p>{topic.excerpt}</p>
-      <p className={styles.meta}>Par {topic.author.displayName} · {topic.commentCount} commentaire</p>
+      <p className={styles.meta}>
+        Par {topic.author.displayName}
+        {topic.commentCount !== undefined && <> · {topic.commentCount} commentaire{topic.commentCount === 1 ? "" : "s"}</>}
+      </p>
     </article>
   );
 }

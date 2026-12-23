@@ -1,4 +1,4 @@
-import type { Category, PublicUser, Topic } from "@/domain/blog";
+import type { Category, Comment, PublicUser, Topic } from "@/domain/blog";
 
 export const demoAuthor: PublicUser = {
   id: "demo-arona",
@@ -42,7 +42,7 @@ export const demoTopics: Topic[] = [
     author: demoAuthor,
     category: categoryBySlug("projets-etudiants"),
     publishedAt: "2026-11-20T14:30:00Z",
-    commentCount: 0,
+    commentCount: 1,
   },
   {
     id: "topic-3",
@@ -65,5 +65,16 @@ export const demoTopics: Topic[] = [
     category: categoryBySlug("carrieres-stages"),
     publishedAt: "2026-11-24T08:45:00Z",
     commentCount: 0,
+  },
+];
+
+export const demoComments: Comment[] = [
+  {
+    id: "comment-demo-1",
+    topicId: "topic-2",
+    author: demoAuthor,
+    body: "Une répétition chronométrée aide aussi à garder une démonstration claire.",
+    parentId: null,
+    publishedAt: "2026-11-21T09:00:00Z",
   },
 ];

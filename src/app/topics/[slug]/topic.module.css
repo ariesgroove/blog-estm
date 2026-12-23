@@ -35,3 +35,22 @@
 .comments h2 {
   margin-bottom: var(--space-2);
 }
+
+.commentList {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.commentList li {
+  padding-top: var(--space-3);
+  border-top: var(--border-width-default) solid var(--color-border);
+}
+
+.commentAuthor,
+.source {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

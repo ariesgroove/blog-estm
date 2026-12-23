@@ -1,0 +1,49 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  justify-self: start;
+  max-width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-default) solid var(--color-text);
+  border-radius: var(--radius-surface);
+  color: var(--color-surface);
+  background: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form button:disabled {
+  cursor: wait;
+}
+
+.error {
+  color: var(--color-text);
+  font-weight: var(--font-weight-strong);
+}
+
+.commentForm {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width-default) solid var(--color-border);
+}
