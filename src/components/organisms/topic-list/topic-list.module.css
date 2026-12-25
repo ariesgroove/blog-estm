@@ -22,7 +22,12 @@
 
 .list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
+}
+
+.list > :first-child {
+  grid-column: 1 / -1;
 }
 
 .empty {
@@ -35,5 +40,9 @@
     align-items: flex-start;
     flex-direction: column;
     gap: var(--space-1);
+  }
+
+  .list {
+    grid-template-columns: 1fr;
   }
 }

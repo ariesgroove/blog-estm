@@ -30,7 +30,9 @@ export function TopicList({
         <p className={styles.empty}>{emptyMessage}</p>
       ) : (
         <div className={styles.list}>
-          {topics.map((topic) => <TopicCard key={topic.id} topic={topic} />)}
+          {topics.map((topic, index) => (
+            <TopicCard key={topic.id} topic={topic} featured={index === 0} />
+          ))}
         </div>
       )}
     </section>

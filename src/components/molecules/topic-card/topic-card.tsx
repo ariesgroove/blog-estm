@@ -5,11 +5,13 @@ import styles from "./topic-card.module.css";
 
 type TopicCardProps = {
   topic: Topic;
+  featured?: boolean;
 };
 
-export function TopicCard({ topic }: TopicCardProps) {
+export function TopicCard({ topic, featured = false }: TopicCardProps) {
   return (
-    <article className={styles.card}>
+    <article className={featured ? `${styles.card} ${styles.featured}` : styles.card}>
+      {featured && <p className={styles.featuredLabel}>À la une</p>}
       <CategoryLabel color={topic.category.color} name={topic.category.name} />
       <h3><Link href={`/topics/${topic.slug}`}>{topic.title}</Link></h3>
       <p>{topic.excerpt}</p>
